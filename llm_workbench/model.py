@@ -180,7 +180,7 @@ class TransformerLM(nn.Module):
         mask = torch.ones(
             seq_len, seq_len, dtype=torch.bool, device=input_ids.device
         ).tril()
-        x = self.pos_enconding(self.embed(input_ids))
+        x = self.pos_encoding(self.embed(input_ids))
         for layer in self.layers:
             x = layer(x, mask)
         return self.output(x)
